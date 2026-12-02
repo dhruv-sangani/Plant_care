@@ -1,0 +1,147 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.Master.cs" Inherits="Plant_care.AdminMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - Plant Care Admin</title>
+    <link href="~/css/style.css?v=20261202b" rel="stylesheet" type="text/css" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="sidebar-overlay" id="adminSidebarOverlay" onclick="toggleAdminSidebar(false)"></div>
+        <div class="portal-container">
+            <!-- Sidebar -->
+            <aside class="sidebar" id="adminSidebar">
+                <div class="sidebar-header">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 6 4 10 4 15a8 8 0 0 0 16 0c0-5-4-9-8-13zm0 18c-3.3 0-6-2.7-6-6 0-3.1 2.5-6.3 6-9.7 3.5 3.4 6 6.6 6 9.7 0 3.3-2.7 6-6 6z"/></svg>
+                    <span>Plant Care</span>
+                </div>
+                <ul class="sidebar-menu">
+                    <li>
+                        <a href="AdminDashboard.aspx" class='<%= GetActiveClass("AdminDashboard.aspx") %>'>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="ManageUsers.aspx" class='<%= GetActiveClass("ManageUsers.aspx", "AddUser.aspx") %>'>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                            <span>Manage Users</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="ManagePlants.aspx" class='<%= GetActiveClass("ManagePlants.aspx", "AdminAddPlant.aspx") %>'>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            <span>Manage Plants</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="ManageCategories.aspx" class='<%= GetActiveClass("ManageCategories.aspx") %>'>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
+                            <span>Manage Categories</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="Reports.aspx" class='<%= GetActiveClass("Reports.aspx") %>'>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg>
+                            <span>Reports</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="AdminNotifications.aspx" class='<%= GetActiveClass("AdminNotifications.aspx") %>'>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+                            <span>Inbox &amp; Logs</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="AdminSettings.aspx" class='<%= GetActiveClass("AdminSettings.aspx") %>'>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="AdminProfile.aspx" class='<%= GetActiveClass("AdminProfile.aspx") %>'>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="Logout.aspx" class='<%= GetActiveClass("Logout.aspx") %>'>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- Main Content Area -->
+            <div class="main-content">
+                <header class="portal-topbar">
+                    <div class="topbar-left">
+                        <button type="button" class="sidebar-toggle-btn" id="adminSidebarToggleBtn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="adminSidebar" onclick="toggleAdminSidebar()">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+                        </button>
+                        <h1 class="topbar-title">
+                            <asp:ContentPlaceHolder ID="TitleContent" runat="server">Admin Dashboard</asp:ContentPlaceHolder>
+                        </h1>
+                    </div>
+                    <div class="topbar-search">
+                        <svg viewBox="0 0 24 24" style="cursor:pointer;" onclick="goAdminTopSearch()"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                        <input type="search" id="adminTopSearchInput" placeholder="Search system plants or users..." onkeydown="if(event.key==='Enter'){event.preventDefault(); goAdminTopSearch();}" />
+                    </div>
+                    <div class="topbar-profile">
+                        <a href="AdminNotifications.aspx" class="notification-bell" title="Notifications &amp; Contact Messages">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+                            <asp:Panel ID="pnlAdminNotifDot" runat="server" CssClass="badge-dot" Visible="false" />
+                        </a>
+                        <a href="AdminProfile.aspx" class="user-profile-widget">
+                            <div class="avatar-circle"><asp:Label ID="lblAdminAvatar" runat="server" Text="A" /></div>
+                            <span class="profile-name"><asp:Label ID="lblAdminName" runat="server" Text="Admin" /></span>
+                        </a>
+                    </div>
+                </header>
+
+                <div class="content-body">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
+
+                <footer class="portal-footer">
+                    <div class="portal-footer-inner">
+                        <span>&copy; <%= DateTime.Now.Year %> Plant Care Management System. All rights reserved.</span>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </form>
+
+    <script type="text/javascript">
+        function toggleAdminSidebar(open) {
+            var sb = document.getElementById('adminSidebar');
+            var ov = document.getElementById('adminSidebarOverlay');
+            var btn = document.getElementById('adminSidebarToggleBtn');
+            if (!sb || !ov) return;
+            var shouldOpen = typeof open === 'boolean' ? open : !sb.classList.contains('open');
+            sb.classList.toggle('open', shouldOpen);
+            ov.classList.toggle('open', shouldOpen);
+            if (btn) btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+        }
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') toggleAdminSidebar(false);
+        });
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 992) toggleAdminSidebar(false);
+        });
+        function goAdminTopSearch() {
+            var inp = document.getElementById('adminTopSearchInput');
+            var q = inp ? inp.value.trim() : '';
+            var onUsers = window.location.pathname.toLowerCase().indexOf('manageusers') !== -1;
+            var target = onUsers ? 'ManageUsers.aspx' : 'ManagePlants.aspx';
+            window.location.href = q ? (target + '?q=' + encodeURIComponent(q)) : target;
+        }
+    </script>
+</body>
+</html>

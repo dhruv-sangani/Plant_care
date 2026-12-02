@@ -1,0 +1,93 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="Plant_care.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - Plant Care</title>
+    <link href="~/css/style.css?v=20261202b" rel="stylesheet" type="text/css" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:Panel ID="pnlMaintenanceBanner" runat="server" Visible="false" CssClass="maintenance-banner">
+            System Maintenance Mode is currently active. Some features may be temporarily limited.
+        </asp:Panel>
+
+        <header class="public-navbar">
+            <div class="public-navbar-inner">
+                <a href="Default.aspx" class="brand-logo">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 6 4 10 4 15a8 8 0 0 0 16 0c0-5-4-9-8-13zm0 18c-3.3 0-6-2.7-6-6 0-3.1 2.5-6.3 6-9.7 3.5 3.4 6 6.6 6 9.7 0 3.3-2.7 6-6 6z"/></svg>
+                    <asp:Label ID="lblBrandName" runat="server" Text="Plant Care" />
+                </a>
+
+                <button type="button" class="mobile-menu-btn" id="publicMenuBtn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="publicNavDrawer" onclick="togglePublicNav()">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+                </button>
+
+                <div class="nav-drawer" id="publicNavDrawer">
+                    <ul class="nav-links">
+                        <li><a href="Default.aspx" id="navHome" runat="server">Home</a></li>
+                        <li><a href="Plants.aspx" id="navPlants" runat="server">Plants</a></li>
+                        <li><a href="CareTypes.aspx" id="navCareTips" runat="server">Care Tips</a></li>
+                        <li><a href="About.aspx" id="navAbout" runat="server">About</a></li>
+                        <li><a href="Contact.aspx" id="navContact" runat="server">Contact</a></li>
+                    </ul>
+                    <div class="nav-actions">
+                        <asp:PlaceHolder ID="phGuestActions" runat="server">
+                            <a href="Login.aspx" class="btn-nav-login">Login</a>
+                            <a href="Register.aspx" class="btn-nav-register">Register</a>
+                        </asp:PlaceHolder>
+                        <asp:PlaceHolder ID="phUserActions" runat="server" Visible="false">
+                            <asp:HyperLink ID="lnkPortalDashboard" runat="server" NavigateUrl="Dashboard.aspx" CssClass="btn-nav-register">Dashboard</asp:HyperLink>
+                            <a href="Logout.aspx" class="btn-nav-login">Logout</a>
+                        </asp:PlaceHolder>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="public-main">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </main>
+
+        <footer class="public-footer">
+            <div class="public-footer-inner">
+                <span class="footer-copy">&copy; <%= DateTime.Now.Year %> Plant Care Management System. All rights reserved.</span>
+            </div>
+        </footer>
+    </form>
+
+    <script type="text/javascript">
+        function togglePublicNav(forceState) {
+            var drawer = document.getElementById('publicNavDrawer');
+            var btn = document.getElementById('publicMenuBtn');
+            if (!drawer || !btn) return;
+            var shouldOpen = typeof forceState === 'boolean' ? forceState : !drawer.classList.contains('open');
+            drawer.classList.toggle('open', shouldOpen);
+            btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+        }
+        (function () {
+            document.addEventListener('click', function (e) {
+                var header = document.querySelector('.public-navbar');
+                var drawer = document.getElementById('publicNavDrawer');
+                if (header && drawer && drawer.classList.contains('open') && !header.contains(e.target)) {
+                    togglePublicNav(false);
+                }
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    togglePublicNav(false);
+                }
+            });
+            window.addEventListener('resize', function () {
+                if (window.innerWidth > 992) {
+                    togglePublicNav(false);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
