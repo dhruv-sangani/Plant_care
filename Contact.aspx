@@ -27,6 +27,11 @@
             align-items: center;
             gap: 16px;
             margin-bottom: 16px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .contact-info-card:hover {
+            border-color: var(--primary-green);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
         }
         .contact-info-card > div:last-child {
             min-width: 0;
