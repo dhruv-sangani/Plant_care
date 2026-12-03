@@ -14,6 +14,11 @@
             border-radius: 12px;
             padding: 18px 16px;
             text-align: center;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .about-stat-card:hover {
+            border-color: var(--primary-green);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
         }
         @media (max-width: 600px) {
             .about-stats {
