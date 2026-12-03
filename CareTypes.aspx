@@ -49,7 +49,7 @@
         .care-box:hover {
             border-color: var(--primary-green);
             transform: translateY(-2px);
-            box-shadow: 0 8px 16px rgba(0,0,0,0.04);
+            box-shadow: 0 8px 20px rgba(46, 125, 50, 0.08);
         }
         .care-box-header {
             display: flex;
@@ -75,6 +75,11 @@
             display: inline-flex;
             align-items: center;
             gap: 4px;
+            transition: gap 0.2s ease, color 0.2s ease;
+        }
+        .care-box:hover .care-box-link {
+            gap: 8px;
+            color: var(--primary-hover);
         }
     </style>
 </asp:Content>
