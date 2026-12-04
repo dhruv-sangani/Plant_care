@@ -54,6 +54,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="logins_info.txt" />
+    <Content Include="TextFile1.txt" />
     <Content Include="Web.config" />
     <Content Include="App_Data\PlantCareDB.mdf" />
     <Content Include="App_Data\PlantCareDB_log.ldf" />
